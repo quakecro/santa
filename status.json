@@ -8,15 +8,15 @@
       "lat": 43.4,
       "lon": 142.6,
       "time": "",
-      "title": "Found: one secret elixir. Lost: nine reindeer.",
-      "note": "Somebody sniffed it, somebody sipped it, and now the whole team is face down in the snow. Santa said he'd rest his eyes for five minutes. That was a while ago.",
+      "title": "Nine reindeer walked into a forest",
+      "note": "One of them found a bottle, everybody had a tiny sip, and that was the end of the evening. Santa sat down to rest his eyes for five minutes. We've stopped counting.",
       "courier": ""
     },
     {
       "place": "A forest in Japan",
       "time": "2026-12-21T19:00",
-      "title": "The gift has a label. The sleigh has no driver.",
-      "note": "An elf stuck a very official label on your gift and shouted that it was time to go. Nobody moved. Blitzen opened one eye, looked at the paperwork and licked his lips.",
+      "title": "An elf turned up with a label",
+      "note": "He stuck it on your gift, shouted that it was time to go, and waited. Somebody snored. The only one who got up was Blitzen, and that was because the paperwork smelled nice.",
       "courier": "Label created, waiting for pickup"
     },
     {
@@ -25,31 +25,31 @@
       "lon": -86.78,
       "time": "2026-12-22T18:13",
       "title": "They woke up and chose Nashville",
-      "note": "One loud snore from Donner and the whole team bolted across the Pacific. Rudolph was aiming for your house. He followed a guitar solo instead.",
+      "note": "Donner snored so hard he woke everyone up, including himself, and they were halfway over the Pacific before anybody asked where they were going. They flew right past your chimney. Rudolph had heard a guitar.",
       "courier": "Arrived at Facility"
     },
     {
       "place": "Nashville, TN",
       "time": "2026-12-23T00:14",
       "title": "Dancer found an open mic",
-      "note": "She signed up all nine of them. Cupid cried through the slow song, Blitzen ate the setlist, and your gift got the best seat in the house.",
+      "note": "She put all nine names down before anyone could stop her. Cupid cried through the slow song and Blitzen ate the setlist halfway through. Your gift had the best seat in the house, so at least somebody enjoyed it.",
       "courier": "In transit"
     },
     {
       "place": "Nashville, TN",
       "time": "2026-12-23T03:46",
-      "title": "Asked to leave, politely, twice",
-      "note": "Prancer wanted an encore. Nobody else did. They're back in the air with your presents, one borrowed cowboy hat and no clear idea where west is.",
+      "title": "Asked to leave, twice",
+      "note": "Prancer felt the crowd wanted an encore. The crowd already had its coats on. They left with your presents and a cowboy hat nobody remembers buying, and Rudolph said west was definitely this way.",
       "courier": "Departed from Facility"
     },
     {
-      "place": "Somewhere on the West Coast",
-      "lat": 37.0,
-      "lon": -120.0,
+      "place": "Vernon, CA",
+      "lat": 34,
+      "lon": -118.23,
       "time": "2026-12-28T18:16",
-      "title": "They found west by running out of it",
-      "note": "Rudolph chased the sunset for five days and called it navigation. Comet has no brakes, so he only stopped when the map did. Dasher insists he got here first, though he was tied to all the others.",
-      "courier": "Arrived at Facility"
+      "title": "They ran out of west",
+      "note": "Rudolph followed the sunset for five days and came down in a town that's nearly all warehouses. He's calling it navigation. Dasher would like it known that he got here first, which is a strange thing to say when you're all on the same rope.",
+      "courier": "On the way, arrived at facility"
     }
   ]
 }
