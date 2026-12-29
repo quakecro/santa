@@ -76,7 +76,7 @@ section{padding-block:clamp(52px,8vw,96px);position:relative}
 @media(max-height:500px) and (orientation:landscape){#hero h1{font-size:30px}#hero p{font-size:16px;margin:8px auto 12px}#hero .t{padding-top:16px;width:min(740px,100%)}.scene{height:250px}}
 .roll{animation:ro calc(var(--s,36s)*(1 + var(--w,0)*.7)) linear infinite}@keyframes ro{to{transform:translateX(-1200px)}}
 .flakes i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:sn linear infinite;z-index:2;pointer-events:none}@keyframes sn{to{transform:translate(50px,1000px)}}
-.say{position:absolute;z-index:4;left:50%;bottom:clamp(250px,36svh,380px);transform:translateX(-50%) scale(.8);background:#fff;color:var(--ink);padding:12px 20px;border-radius:22px 22px 22px 4px;font-weight:700;opacity:0;transition:.2s;width:max-content;max-width:min(340px,88%);pointer-events:none}.say b{display:block;font-size:14px;color:#b51a2b}.say.on{opacity:1;transform:translateX(-50%) rotate(-2deg)}
+.say{position:absolute;z-index:4;left:50%;bottom:clamp(250px,36svh,380px);transform:translateX(-50%) scale(.8);background:#fff;color:var(--ink);padding:12px 20px;border-radius:22px 22px 22px 4px;font-weight:700;opacity:0;transition:.2s;width:max-content;max-width:min(340px,88%);pointer-events:none}.say.on{opacity:1;transform:translateX(-50%) rotate(-2deg)}
 #pv{display:none;background:var(--gold);text-align:center;padding:8px 16px;font-weight:700;font-size:15px}
 </style>
 <div id="pv">Preview with made-up stops, not the real tracker</div>
@@ -263,30 +263,33 @@ function play(i){const id=++trip,ms=geo.length>6?700:1600;playing=true;leg=i;vie
   $('pinu').setAttribute('href','#run');$('place').textContent=i?'Somewhere in the sky':'Over the Pacific Ocean';
   i++;go.next=()=>{if(id!=trip)return;leg=i;view(i,false);setTimeout(step,ms+500)};go(near(i),zz(i),i==1?4200:1900,i)};
  go(near(i),zz(i),700);setTimeout(step,1900)}
-// ---- honks: ten recorded replies, honks/0.mp3 to 9.mp3, in this order
+// ---- honks: ten sounds made in the browser, each with its own reply
+// note(type, from Hz, to Hz, start s, length s, volume, lowpass Hz)
+const kit=(a,out,t0)=>({
+ note(type,f,to,t,d,v,lp){const o=a.createOscillator(),g=a.createGain(),q=a.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f,t0+t);o.frequency.linearRampToValueAtTime(to,t0+t+d);q.type='lowpass';q.frequency.value=lp||9000;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.015);g.gain.setValueAtTime(v,t0+t+d*.75);g.gain.linearRampToValueAtTime(0,t0+t+d);o.connect(q).connect(g).connect(out);o.start(t0+t);o.stop(t0+t+d+.02)},
+ ring(f,t,d,v){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);o.connect(g).connect(out);o.start(t0+t);o.stop(t0+t+d)}});
 const honks=[
- ['Rudolph','Okay, okay, I\'m going! Which way am I going?'],
- ['Dasher','Don\'t honk at me! I was in first place!'],
- ['Dancer','Excuse me! I was in the middle of a number.'],
- ['Prancer','Oh, lovely. Now I\'ve blinked in the photo.'],
- ['Vixen','Shh! You\'ll wake Santa, and then he\'ll want his bottle back.'],
- ['Comet','Can\'t stop! No, really, I can\'t stop!'],
- ['Cupid','Was that for us? Oh, that\'s so nice. I\'m fine. I\'m fine.'],
- ['Donner','HONK YOURSELF! OH, SORRY! I MEAN, GOOD MORNING!'],
- ['Blitzen','Eating? No. No, nobody\'s eating anything.'],
- ['Santa','Ho, ho, ho... Hmm? What? Are we there yet?']];
-let deck,voice,voices;const load10=()=>voices||=honks.map((_,i)=>{const a=new Audio(`honks/${i}.mp3`);a.preload='auto';return a});
-addEventListener('load',()=>setTimeout(load10,1500));
+ ['Beep beep to you too! We\'ve got a sleigh back here!',k=>[0,.28].forEach(t=>[370,466].forEach(f=>k.note('sawtooth',f,f,t,t?.45:.18,.2,2200)))],
+ ['Who keeps giving Santa the clown horn?',k=>[0,.34].forEach(t=>{k.note('square',330,250,t,.13,.22,1500);k.note('square',220,190,t+.13,.14,.2,1100)})],
+ ['Truck! Get behind a cloud! Not that one, it\'s tiny!',k=>[155,196,233,311].forEach(f=>k.note('sawtooth',f*.97,f,0,1.1,.15,1600))],
+ ['Was that a horn or a goose? Oh, it\'s a goose. I think she\'s coming with us.',k=>[0,.3,.52].forEach(t=>{k.note('sawtooth',420,560,t,.07,.24,1900);k.note('sawtooth',560,380,t+.06,.13,.24,1700)})],
+ ['Prancer, you\'re in the bike lane again!',k=>[0,.09,.18,.27,.6,.69,.78,.87].forEach(t=>{k.ring(2100,t,.5,.16);k.ring(2830,t,.4,.1)})],
+ ['Well, now Cupid\'s crying. Are you happy?',k=>[[311,0,.32],[294,.36,.32],[277,.72,.32],[262,1.08,.95]].forEach(([f,t,d])=>{k.note('sawtooth',f,t>1?f*.9:f*.985,t,d,.24,1100);k.note('square',f/2,t>1?f*.45:f*.49,t,d,.08,700)})],
+ ['Now that is a proper honk. Thank you.',k=>[0,.2,.4,.6,.7,.8,1].forEach(t=>[3100,4150,5230,6400].forEach((f,i)=>k.ring(f+t*40,t+i*.008,.28,.09)))],
+ ['Blitzen! Spit out the duck!',k=>[0,.3,.5].forEach(t=>{k.note('triangle',900,1750,t,.08,.34);k.note('triangle',1750,800,t+.07,.11,.34)})],
+ ['Dancer, please, we haven\'t got time for the whole song.',k=>[[0,.16],[.22,.16],[.44,.34],[.88,.16],[1.1,.16],[1.32,.42]].forEach(([t,d])=>[659,831].forEach(f=>k.note('square',f/2,f/2,t,d,.13,1800)))],
+ ['Did anybody order a boat?',k=>[82,110,164.5].forEach(f=>k.note('sawtooth',f,f*.97,0,1.7,.26,620))]];
+let ac,lastOut,deck;
 // deals all ten before any comes back, also across visits, and never the same one twice in a row
 function honk(){
  if(!deck)try{deck=JSON.parse(localStorage.getItem('santa-honks'))}catch{}
  if(!deck||!Array.isArray(deck.left)||!deck.left.every(i=>honks[i]))deck={left:[],last:-1};
  if(!deck.left.length){do deck.left=d3.shuffle(d3.range(honks.length));while(deck.left.at(-1)===deck.last)}
  deck.last=deck.left.pop();try{localStorage.setItem('santa-honks',JSON.stringify(deck))}catch{}
- if(voice)voice.pause();voice=load10()[deck.last];voice.currentTime=0;voice.play().catch(()=>{});
- $('say').textContent='';const b=document.createElement('b');b.textContent=honks[deck.last][0];$('say').append(b,honks[deck.last][1]);
- return Math.max(3400,(voice.duration||4)*1000+900)}
-let st,jt;$('poke').onclick=()=>{if(now!='nap'){$('fly').classList.remove('jolt');void $('fly').getBoundingClientRect();$('fly').classList.add('jolt');clearTimeout(jt);jt=setTimeout(()=>$('fly').classList.remove('jolt'),1500)}let hold=3400;if(now=='fly')hold=honk();else{voice?.pause();$('say').textContent=pick(wake[now])}$('say').classList.add('on');$('napg').classList.add('awake');clearTimeout(st);st=setTimeout(()=>{$('say').classList.remove('on');$('napg').classList.remove('awake')},hold)};
+ try{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(lastOut)lastOut.gain.setTargetAtTime(0,ac.currentTime,.015);
+  const c=ac.createDynamicsCompressor();lastOut=ac.createGain();lastOut.gain.value=.7;lastOut.connect(c).connect(ac.destination);honks[deck.last][1](kit(ac,lastOut,ac.currentTime+.03))}catch{}
+ return honks[deck.last][0]}
+let st,jt;$('poke').onclick=()=>{if(now!='nap'){$('fly').classList.remove('jolt');void $('fly').getBoundingClientRect();$('fly').classList.add('jolt');clearTimeout(jt);jt=setTimeout(()=>$('fly').classList.remove('jolt'),1500)}$('say').textContent=now=='fly'?honk():pick(wake[now]);$('say').classList.add('on');$('napg').classList.add('awake');clearTimeout(st);st=setTimeout(()=>{$('say').classList.remove('on');$('napg').classList.remove('awake')},3400)};
 const bag=who.map(()=>[]);
 $('cg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('cg').children].indexOf(b),t=b.querySelector('.q');
  if(!bag[i].length)bag[i]=d3.shuffle([...who[i][2]]); // all ten lines before any repeats
