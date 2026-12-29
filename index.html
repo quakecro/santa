@@ -107,7 +107,7 @@ section{padding-block:clamp(52px,8vw,96px);position:relative}
 #map{background:var(--pine);color:var(--snow);overflow:hidden}
 #map .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
 #place{font:clamp(32px,5vw,52px)/1.05 Caprasimo,serif;color:var(--pink);margin:10px 0 14px}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-top:2px solid var(--pine2);padding-top:20px}dt{font-size:15px;color:#c8ddd4}dd{margin:0;font:25px/1.15 Caprasimo,serif}dl div:last-child dd{font:700 17px/1.4 Figtree,sans-serif}#eta{white-space:nowrap}@media(max-width:1000px){dd{font-size:clamp(20px,5.600vw,24px)}}@media(max-width:420px){dl{gap:14px 12px}.gb{gap:8px}.gb button{padding:11px 13px;font-size:14.500px}}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-top:2px solid var(--pine2);padding-top:20px}dt{font-size:15px;color:#c8ddd4}dd{margin:0;font:25px/1.15 Caprasimo,serif}dl div:last-child{grid-column:1/-1}dl div:last-child dd{font:700 17px/1.4 Figtree,sans-serif}#eta{white-space:nowrap}@media(max-width:1000px){dd{font-size:clamp(20px,5.600vw,24px)}}@media(max-width:420px){dl{gap:14px 12px}.gb{gap:8px}.gb button{padding:11px 13px;font-size:14.500px}}
 #pin svg{animation:pb 1.6s ease-in-out infinite}@keyframes pb{50%{transform:translateY(-7px) rotate(-4deg)}}
 #g{position:relative;aspect-ratio:1;width:min(100%,660px);margin:auto;touch-action:pan-y;cursor:grab}#g canvas{width:100%;height:100%;display:block}
 #pin{position:absolute;left:0;top:0;width:104px;margin:-66px 0 0 -52px;pointer-events:none;filter:none}#pin svg{width:100%;height:66px;display:block;overflow:visible}
@@ -115,7 +115,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-to
 @media(max-width:760px){#map .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="map"><div class="in"><div><h2 style="font-size:24px">Latest sighting</h2><div id="place">Looking...</div>
-<dl><div><dt>Miles flown</dt><dd id="mi">0</dd></div><div><dt>Miles left</dt><dd id="ml"></dd></div><div><dt>Reindeer's best guess</dt><dd id="eta"></dd></div><div><dt>What the boring official tracker says</dt><dd id="of"></dd></div></dl></div>
+<dl><div><dt>Miles flown</dt><dd id="mi">0</dd></div><div><dt>Reindeer's best guess</dt><dd id="eta"></dd></div><div><dt>What the boring official tracker says</dt><dd id="of"></dd></div></dl></div>
 <div><div id="g" role="img" aria-label="Globe showing the route so far"><canvas></canvas><div id="pin" aria-hidden="true"><svg viewBox="0 0 220 130"><use id="pinu" href="#nap" style="--n:#ff2d3f"/></svg></div></div>
 <div class="gb"><button id="b1">Back to Japan</button><button id="b2">Find the reindeer</button><button id="b3">Watch the trip from Japan</button></div></div></div></section>
 
@@ -243,7 +243,7 @@ function show(d){
  const i=geo.length-1;view(i,true);leg=i;go(near(i),zz(i),0)}
 // draw the page as it stood when the team reached geo[i]; end = everything up to now
 // l may be between two stops while flying; left is measured to the chimney pin on the map, not to a real address
-function miles(l){const n=Math.floor(l),at=geo[n+1]?d3.geoInterpolate(pt(n),pt(n+1))(l-n):pt(n);let m=0;for(let j=1;j<=n;j++)m+=d3.geoDistance(pt(j-1),pt(j));m+=d3.geoDistance(pt(n),at);const f=v=>Math.round(v*3959).toLocaleString('en-US');$('mi').textContent=f(m);$('ml').textContent=f(d3.geoDistance(at,H0))}
+function miles(l){const n=Math.floor(l),at=geo[n+1]?d3.geoInterpolate(pt(n),pt(n+1))(l-n):pt(n);let m=0;for(let j=1;j<=n;j++)m+=d3.geoDistance(pt(j-1),pt(j));m+=d3.geoDistance(pt(n),at);const f=v=>Math.round(v*3959).toLocaleString('en-US');$('mi').textContent=f(m)}
 function view(i,end){
  const nx=S.stops.indexOf(geo[i+1]),stops=end||nx<0?S.stops:S.stops.slice(0,nx),sg=end?stage:i?'fly':'nap',c=stops[stops.length-1],at=geo[i]||START.stops[0];now=sg;
  $('hero').dataset.stage=sg;$('hero').dataset.land=at.lon<-101?'mesas':'hills';tired=sg=='nap'?0:sg=='out'?.9:weary(i,stops,end);drawTeam();if(lastSg=='nap'&&sg=='fly'){$('fly').classList.add('enter');setTimeout(()=>$('fly').classList.remove('enter'),2200)}lastSg=sg;$('scene').setAttribute('aria-label',{nap:'Santa and his reindeer fast asleep in a snowy Japanese forest',fly:'Santa and his reindeer flying across the USA',out:'Santa and his reindeer flying over snowy rooftops',door:'A gift with a bite taken out of it on a snowy doorstep, two reindeer watching'}[sg]);
@@ -251,8 +251,7 @@ function view(i,end){
  $('of').textContent=[...stops].reverse().find(s=>s.courier)?.courier||'Nothing yet, which is typical.';
  $('eta').textContent=sg=='door'?'Done!':S.eta?when(S.eta).replace(/^(\w{3})\w*/,'$1'):'Soon-ish';
  miles(i);
- if(sg=='door')$('ml').textContent='0';else if(sg=='out')$('ml').textContent='Just a few';
- $('ml').textContent=sg=='door'?'0':sg=='out'?'Just a few':Math.round(d3.geoDistance([at.lon,at.lat],[HOME.lon,HOME.lat])*3959).toLocaleString('en-US');
+ 
  $('ol').replaceChildren();[...stops].reverse().forEach(s=>{const l=make('li','',$('ol'));make('small',[s.place,when(s.time)].filter(Boolean).join(', '),l);make('h3',s.title,l);make('p',s.note,l)});
  const n={nap:1,fly:2,out:3,door:4}[sg];$('cg').classList.toggle('awake',sg!='nap');
  $('cg').innerHTML=crew.map((r,i)=>`<button style="--d:-${(i*.47).toFixed(2)}s"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#face"${i?'':' style="--n:#ff2d3f"'}/>${who[i][1]}</svg><span><b>${r[0]}</b><em>${who[i][0]}</em><span class="q">${fresh.crew?.[i]||r[n]}</span></span></button>`).join('');
