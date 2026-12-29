@@ -247,7 +247,7 @@ function miles(l){const n=Math.floor(l),at=geo[n+1]?d3.geoInterpolate(pt(n),pt(n
 function view(i,end){
  const nx=S.stops.indexOf(geo[i+1]),stops=end||nx<0?S.stops:S.stops.slice(0,nx),sg=end?stage:i?'fly':'nap',c=stops[stops.length-1],at=geo[i]||START.stops[0];now=sg;
  $('hero').dataset.stage=sg;$('hero').dataset.land=at.lon<-101?'mesas':'hills';tired=sg=='nap'?0:sg=='out'?.9:weary(i,stops,end);drawTeam();if(lastSg=='nap'&&sg=='fly'){$('fly').classList.add('enter');setTimeout(()=>$('fly').classList.remove('enter'),2200)}lastSg=sg;$('scene').setAttribute('aria-label',{nap:'Santa and his reindeer fast asleep in a snowy Japanese forest',fly:'Santa and his reindeer flying across the USA',out:'Santa and his reindeer flying over snowy rooftops',door:'A gift with a bite taken out of it on a snowy doorstep, two reindeer watching'}[sg]);
- $('lead').textContent=sg=='fly'&&tired>.74?`So close! Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are mostly doing it out of habit. Last seen ${loc(at.place)}, with your presents on board. No matcha though :(`:lead[sg](loc(at.place));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;
+ $('lead').textContent=sg=='fly'&&tired>.74?`Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are doing it half asleep. Last seen ${loc(at.place)}, with your presents on board. No matcha though :(`:lead[sg](loc(at.place));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;
  $('of').textContent=[...stops].reverse().find(s=>s.courier)?.courier||'Nothing yet, which is typical.';
  $('eta').textContent=sg=='door'?'Done!':S.eta?when(S.eta).replace(/^(\w{3})\w*/,'$1'):'Soon-ish';
  miles(i);
