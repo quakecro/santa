@@ -41,6 +41,15 @@
       "title": "Asked to leave, politely, twice",
       "note": "Prancer wanted an encore. Nobody else did. They're back in the air with your presents, one borrowed cowboy hat and no clear idea where west is.",
       "courier": "Departed from Facility"
+    },
+    {
+      "place": "Somewhere on the West Coast",
+      "lat": 37.0,
+      "lon": -120.0,
+      "time": "2026-12-28T18:16",
+      "title": "They found west by running out of it",
+      "note": "Rudolph chased the sunset for five days and called it navigation. Comet has no brakes, so he only stopped when the map did. Dasher insists he got here first, though he was tied to all the others.",
+      "courier": "Arrived at Facility"
     }
   ]
 }
