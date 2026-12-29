@@ -2,6 +2,22 @@
   "stage": "fly",
   "eta": "2026-12-31",
   "courier": "",
+  "now": {
+    "time": "2026-12-29T01:40",
+    "headline": "Ho, ho, hooooo! Hello from Anaheim, Kira!",
+    "lead": "They landed at 1:40 in the morning and Comet ran straight to the roller coasters. They were closed. He's still in line. Your presents are on board and should be with you on Thursday. No matcha though :(",
+    "crew": [
+      "Says he was aiming for Anaheim all along.",
+      "Annoyed that Comet got in line first.",
+      "Dancing alone in an empty parking lot.",
+      "Posing in front of a closed gift shop.",
+      "Still talking to the gate.",
+      "First in line for a ride that's closed.",
+      "Crying because the rides look lonely.",
+      "Practicing his roller coaster scream.",
+      "Eating the park map."
+    ]
+  },
   "stops": [
     {
       "place": "A forest in Japan",
@@ -64,7 +80,7 @@
       "lon": -117.91,
       "time": "2026-12-29T01:40",
       "title": "Comet found the roller coasters",
-      "note": "Anaheim is famous for its theme parks, and at 1:40 in the morning they're all closed. Comet got in line anyway and was very proud to be first. Vixen spent twenty minutes being charming to a locked gate, and swears it nearly worked. Your gift waited indoors with a blanket on, like the only grown-up in the group.",
+      "note": "Anaheim is famous for its theme parks, and at 1:40 in the morning they're all closed. Comet got in line anyway and was very proud to be first. Vixen spent twenty minutes being charming to a locked gate, and swears it nearly worked. Your gift is still in the sleigh, and it's the only one getting any sleep.",
       "courier": "On the way, arrived at facility"
     }
   ]

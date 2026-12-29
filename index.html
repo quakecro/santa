@@ -127,7 +127,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-to
 @media(max-width:760px){#film .in{grid-template-columns:minmax(0,1fr)}.tv{box-shadow:8px 10px 0 #5a0d20}}
 </style>
 <section id="film"><div class="in"><div><h2>The story so far</h2><p>Nine reindeer, one bottle and a series of bad decisions.</p></div>
-<div class="tv"><video id="vd" src="story.mp4?v=9" poster="story.jpg?v=4" preload="none" playsinline aria-label="A cartoon of the trip so far: the reindeer find a secret elixir in Japan, fall asleep, wake up, fly past Kira's chimney, stop at an open mic in Nashville and carry on from there. All text is shown on screen."></video><button id="pl" aria-label="Play the film"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#fff5ec"/><path d="M41 30 77 52 41 74Z" fill="#c9202f" stroke="#c9202f" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></section>
+<div class="tv"><video id="vd" src="story.mp4?v=10" poster="story.jpg?v=4" preload="none" playsinline aria-label="A cartoon of the trip so far: the reindeer find a secret elixir in Japan, fall asleep, wake up, fly past Kira's chimney, stop at an open mic in Nashville and carry on from there. All text is shown on screen."></video><button id="pl" aria-label="Play the film"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#fff5ec"/><path d="M41 30 77 52 41 74Z" fill="#c9202f" stroke="#c9202f" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></section>
 
 <style>
 #log{background:var(--snow)}#log .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}#log h2+p{margin-top:14px}
@@ -247,7 +247,7 @@ function miles(l){const n=Math.floor(l),at=geo[n+1]?d3.geoInterpolate(pt(n),pt(n
 function view(i,end){
  const nx=S.stops.indexOf(geo[i+1]),stops=end||nx<0?S.stops:S.stops.slice(0,nx),sg=end?stage:i?'fly':'nap',c=stops[stops.length-1],at=geo[i]||START.stops[0];now=sg;
  $('hero').dataset.stage=sg;$('hero').dataset.land=at.lon<-101?'mesas':'hills';tired=sg=='nap'?0:sg=='out'?.9:weary(i,stops,end);drawTeam();if(lastSg=='nap'&&sg=='fly'){$('fly').classList.add('enter');setTimeout(()=>$('fly').classList.remove('enter'),2200)}lastSg=sg;$('scene').setAttribute('aria-label',{nap:'Santa and his reindeer fast asleep in a snowy Japanese forest',fly:'Santa and his reindeer flying across the USA',out:'Santa and his reindeer flying over snowy rooftops',door:'A gift with a bite taken out of it on a snowy doorstep, two reindeer watching'}[sg]);
- $('hi').textContent=sg=='door'?'Ho, ho, hooooo! It\'s here, Kira!':'Ho, ho, hooooo! Almost there, Kira!';$('lead').textContent=sg=='fly'&&tired>.74?`Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are doing it half asleep. Last seen ${loc(at.place)}, with your presents on board. No matcha though\u00a0:(`:lead[sg](loc(at.place));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;
+ const fresh=end&&S.now?.time===S.stops.at(-1).time?S.now:{};$('hi').textContent=fresh.headline||(sg=='door'?'Ho, ho, hooooo! It\'s here, Kira!':'Ho, ho, hooooo! Almost there, Kira!');$('lead').textContent=fresh.lead||(sg=='fly'&&tired>.74?`Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are doing it half asleep. Last seen ${loc(at.place)}, with your presents on board. No matcha though\u00a0:(`:lead[sg](loc(at.place)));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;
  $('of').textContent=[...stops].reverse().find(s=>s.courier)?.courier||'Nothing yet, which is typical.';
  $('eta').textContent=sg=='door'?'Done!':S.eta?when(S.eta).replace(/^(\w{3})\w*/,'$1'):'Soon-ish';
  miles(i);
@@ -255,7 +255,7 @@ function view(i,end){
  $('ml').textContent=sg=='door'?'0':sg=='out'?'Just a few':Math.round(d3.geoDistance([at.lon,at.lat],[HOME.lon,HOME.lat])*3959).toLocaleString('en-US');
  $('ol').replaceChildren();[...stops].reverse().forEach(s=>{const l=make('li','',$('ol'));make('small',[s.place,when(s.time)].filter(Boolean).join(', '),l);make('h3',s.title,l);make('p',s.note,l)});
  const n={nap:1,fly:2,out:3,door:4}[sg];$('cg').classList.toggle('awake',sg!='nap');
- $('cg').innerHTML=crew.map((r,i)=>`<button style="--d:-${(i*.47).toFixed(2)}s"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#face"${i?'':' style="--n:#ff2d3f"'}/>${who[i][1]}</svg><span><b>${r[0]}</b><em>${who[i][0]}</em><span class="q">${r[n]}</span></span></button>`).join('');
+ $('cg').innerHTML=crew.map((r,i)=>`<button style="--d:-${(i*.47).toFixed(2)}s"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#face"${i?'':' style="--n:#ff2d3f"'}/>${who[i][1]}</svg><span><b>${r[0]}</b><em>${who[i][0]}</em><span class="q">${fresh.crew?.[i]||r[n]}</span></span></button>`).join('');
  $('pinu').setAttribute('href',sg=='nap'?'#nap':'#run');$('b1').style.display=$('b3').style.display=geo.length<2||!end?'none':'';$('b2').style.display=end?'':'none';
  window.moveIn?.('ol li:not(.mv),#note .paper,#cg button');
 }
