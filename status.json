@@ -1,21 +1,21 @@
 {
   "stage": "fly",
-  "eta": "2026-12-31",
+  "eta": "2026-12-30",
   "courier": "",
   "now": {
-    "time": "2026-12-29T01:40",
-    "headline": "Ho, ho, hooooo! Almost there, Kira!",
-    "lead": "They landed at 1:40 in the morning and Comet ran straight to the roller coasters. They were closed. He's still in line. Your presents are on board and should be with you soon. No matcha though :(",
+    "time": "2026-12-29T07:15",
+    "headline": "Ho, ho, hooooo! Good morning, Kira!",
+    "lead": "Rudolph counted his team this morning and only got to eight, because he forgot to count himself. Now everyone's out looking for the missing reindeer. Your presents are on board and should be with you on Wednesday, December 30. No matcha though :(",
     "crew": [
-      "Says he was aiming for Anaheim all along.",
-      "Annoyed that Comet got in line first.",
-      "Dancing alone in an empty parking lot.",
-      "Posing in front of a closed gift shop.",
-      "Still talking to the gate.",
-      "First in line for a ride that's closed.",
-      "Crying because the rides look lonely.",
-      "Practicing his roller coaster scream.",
-      "Eating the park map."
+      "Looking for a reindeer. It's him.",
+      "Wants to find the missing reindeer first.",
+      "Singing a sad song for number nine.",
+      "Wants his own face on the poster.",
+      "Politely questioning an orange tree.",
+      "Searched the whole street without stopping once.",
+      "Crying on the missing reindeer poster.",
+      "Shouting hello into an orange tree.",
+      "Ate the first poster. Asked for another."
     ]
   },
   "stops": [
@@ -82,6 +82,13 @@
       "title": "Comet found the roller coasters",
       "note": "At 1:40 in the morning all theme parks were closed. Comet got in line anyway and was very proud to be first. Vixen spent twenty minutes being charming to a locked gate, and swears it nearly worked. Your gift is still in the sleigh, and it's the only one getting any sleep.",
       "courier": "On the way, arrived at facility"
+    },
+    {
+      "place": "Anaheim, CA",
+      "time": "2026-12-29T07:15",
+      "title": "Rudolph lost a reindeer",
+      "note": "At 7:15 in the morning Rudolph counted the team and only got to eight. He'd forgotten to count himself, so now all nine of them are out looking for the missing one. Donner is shouting into the orange trees, and Cupid made a poster and cried on it until nobody could read it. Your gift got checked too, and that one's exactly where it should be.",
+      "courier": "On the way, being processed at the facility"
     }
   ]
 }
