@@ -3,19 +3,19 @@
   "eta": "2026-12-30",
   "courier": "",
   "now": {
-    "time": "2026-12-29T07:15",
-    "headline": "Ho, ho, hooooo! Good morning, Kira!",
-    "lead": "Rudolph counted his team this morning and only got to eight, because he forgot to count himself. Now everyone's out looking for the missing reindeer. Your presents are on board and should be with you on Wednesday, December 30. No matcha though :(",
+    "time": "2026-12-29T12:47",
+    "headline": "Ho, ho, hooooo! Stamps for lunch, Kira!",
+    "lead": "The reindeer went to the post office for some help, and Blitzen ate the stamps. Now all nine of them are waiting in line to say sorry. Your presents are on board and should be with you on Wednesday, December 30. No matcha though :(",
     "crew": [
-      "Looking for a reindeer. It's him.",
-      "Wants to find the missing reindeer first.",
-      "Singing a sad song for number nine.",
-      "Wants his own face on the poster.",
-      "Politely questioning an orange tree.",
-      "Searched the whole street without stopping once.",
-      "Crying on the missing reindeer poster.",
-      "Shouting hello into an orange tree.",
-      "Ate the first poster. Asked for another."
+      "Asking the mailman which way is north.",
+      "Racing a mail truck. The truck is parked.",
+      "Tap dancing while people stamp their letters.",
+      "Writing himself a fan letter.",
+      "Being charming to a broken printer.",
+      "Slid in the front door, out the back.",
+      "Crying over other people's postcards.",
+      "Reading the \"quiet please\" sign out loud.",
+      "Ate the stamps. Says they're a bit dry."
     ]
   },
   "stops": [
@@ -96,6 +96,13 @@
       "title": "Rudolph lost a reindeer",
       "note": "At 7:15 in the morning Rudolph counted the team and only got to eight. He'd forgotten to count himself, so now all nine of them are out looking for the missing one. Donner is shouting into the orange trees, and Cupid made a poster and cried on it until nobody could read it. Your gift got checked too, and that one's exactly where it should be.",
       "courier": "On the way, being processed at the facility"
+    },
+    {
+      "place": "Anaheim, CA",
+      "time": "2026-12-29T12:47",
+      "title": "Blitzen ate the stamps",
+      "note": "At 12:47 the post office took over some of the work, and the whole team came along to help. That was a mistake, because Blitzen eats paper and a post office is full of it. He ate two whole sheets of stamps and then licked an envelope for dessert. Donner wanted a stamp with a duck on it, because Anaheim's hockey team is called the Ducks, and he asked so loudly that they heard him in the parking lot.",
+      "courier": "Transferred to the post office"
     }
   ]
 }
