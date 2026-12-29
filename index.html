@@ -81,7 +81,7 @@ section{padding-block:clamp(52px,8vw,96px);position:relative}
 </style>
 <div id="pv">Preview with made-up stops, not the real tracker</div>
 <section id="hero"><div class="flakes" aria-hidden="true"></div>
-<div class="t"><h1>Ho, ho, hooo! Merry Christmas, Kira!</h1><p id="lead">Hang on, they were here a second ago...</p>
+<div class="t"><h1>Ho, ho, hooooo! Almost there, Kira!</h1><p id="lead">Hang on, they were here a second ago...</p>
 <div class="acts"><a class="btn" href="#map">Track the chaotic bunch</a><button class="b" id="poke">Honk at them</button></div></div>
 <div class="say" id="say" role="status"></div>
 <svg class="scene" id="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Santa and his reindeer">
@@ -106,7 +106,7 @@ section{padding-block:clamp(52px,8vw,96px);position:relative}
 <style>
 #map{background:var(--pine);color:var(--snow);overflow:hidden}
 #map .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-#place{font:clamp(32px,5vw,52px)/1.05 Caprasimo,serif;color:var(--pink);margin:10px 0 14px}#mt{margin-bottom:8px}
+#place{font:clamp(32px,5vw,52px)/1.05 Caprasimo,serif;color:var(--pink);margin:10px 0 14px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-top:2px solid var(--pine2);padding-top:20px}dt{font-size:15px;color:#c8ddd4}dd{margin:0;font:25px/1.15 Caprasimo,serif}dl div:last-child dd{font:700 17px/1.4 Figtree,sans-serif}#eta{white-space:nowrap}@media(max-width:1000px){dd{font-size:clamp(20px,5.600vw,24px)}}@media(max-width:420px){dl{gap:14px 12px}.gb{gap:8px}.gb button{padding:11px 13px;font-size:14.500px}}
 #pin svg{animation:pb 1.6s ease-in-out infinite}@keyframes pb{50%{transform:translateY(-7px) rotate(-4deg)}}
 #g{position:relative;aspect-ratio:1;width:min(100%,660px);margin:auto;touch-action:pan-y;cursor:grab}#g canvas{width:100%;height:100%;display:block}
@@ -114,7 +114,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-to
 .gb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.gb button{background:var(--pine2);color:#fff}.gb #b3{background:var(--snow);color:var(--ink)}
 @media(max-width:760px){#map .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="map"><div class="in"><div><h2 style="font-size:24px">Latest sighting</h2><div id="place">Looking...</div><h3 id="mt"></h3><p id="mn"></p>
+<section id="map"><div class="in"><div><h2 style="font-size:24px">Latest sighting</h2><div id="place">Looking...</div>
 <dl><div><dt>Miles flown</dt><dd id="mi">0</dd></div><div><dt>Miles left</dt><dd id="ml"></dd></div><div><dt>Reindeer's best guess</dt><dd id="eta"></dd></div><div><dt>What the boring official tracker says</dt><dd id="of"></dd></div></dl></div>
 <div><div id="g" role="img" aria-label="Globe showing the route so far"><canvas></canvas><div id="pin" aria-hidden="true"><svg viewBox="0 0 220 130"><use id="pinu" href="#nap" style="--n:#ff2d3f"/></svg></div></div>
 <div class="gb"><button id="b1">Back to Japan</button><button id="b2">Find the reindeer</button><button id="b3">Watch the trip from Japan</button></div></div></div></section>
@@ -127,7 +127,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0;border-to
 @media(max-width:760px){#film .in{grid-template-columns:minmax(0,1fr)}.tv{box-shadow:8px 10px 0 #5a0d20}}
 </style>
 <section id="film"><div class="in"><div><h2>The story so far</h2><p>Nine reindeer, one bottle and a series of bad decisions.</p></div>
-<div class="tv"><video id="vd" src="story.mp4?v=5" poster="story.jpg?v=4" preload="none" playsinline aria-label="A cartoon of the trip so far: the reindeer find a secret elixir in Japan, fall asleep, wake up, fly past Kira's chimney, stop at an open mic in Nashville and carry on from there. All text is shown on screen."></video><button id="pl" aria-label="Play the film"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#fff5ec"/><path d="M41 30 77 52 41 74Z" fill="#c9202f" stroke="#c9202f" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></section>
+<div class="tv"><video id="vd" src="story.mp4?v=6" poster="story.jpg?v=4" preload="none" playsinline aria-label="A cartoon of the trip so far: the reindeer find a secret elixir in Japan, fall asleep, wake up, fly past Kira's chimney, stop at an open mic in Nashville and carry on from there. All text is shown on screen."></video><button id="pl" aria-label="Play the film"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#fff5ec"/><path d="M41 30 77 52 41 74Z" fill="#c9202f" stroke="#c9202f" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></section>
 
 <style>
 #log{background:var(--snow)}#log .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}#log h2+p{margin-top:14px}
@@ -246,7 +246,7 @@ function miles(l){const n=Math.floor(l),at=geo[n+1]?d3.geoInterpolate(pt(n),pt(n
 function view(i,end){
  const nx=S.stops.indexOf(geo[i+1]),stops=end||nx<0?S.stops:S.stops.slice(0,nx),sg=end?stage:i?'fly':'nap',c=stops[stops.length-1],at=geo[i]||START.stops[0];now=sg;
  $('hero').dataset.stage=sg;$('hero').dataset.land=at.lon<-101?'mesas':'hills';tired=sg=='nap'?0:sg=='out'?.9:weary(i,stops,end);drawTeam();if(lastSg=='nap'&&sg=='fly'){$('fly').classList.add('enter');setTimeout(()=>$('fly').classList.remove('enter'),2200)}lastSg=sg;$('scene').setAttribute('aria-label',{nap:'Santa and his reindeer fast asleep in a snowy Japanese forest',fly:'Santa and his reindeer flying across the USA',out:'Santa and his reindeer flying over snowy rooftops',door:'A gift with a bite taken out of it on a snowy doorstep, two reindeer watching'}[sg]);
- $('lead').textContent=sg=='fly'&&tired>.74?`So close! Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are mostly doing it out of habit. Last seen ${loc(at.place)}, with your presents on board.`:lead[sg](loc(at.place));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;$('mt').textContent=c.title;$('mn').textContent=c.note;
+ $('lead').textContent=sg=='fly'&&tired>.74?`So close! Santa nodded off a while ago, Vixen has moved into the sleigh, and the ones still flying are mostly doing it out of habit. Last seen ${loc(at.place)}, with your presents on board. No matcha though :(`:lead[sg](loc(at.place));$('poke').textContent=btn[sg];$('place').textContent=c.place||at.place;
  $('of').textContent=[...stops].reverse().find(s=>s.courier)?.courier||'Nothing yet, which is typical.';
  $('eta').textContent=sg=='door'?'Done!':S.eta?when(S.eta).replace(/^(\w{3})\w*/,'$1'):'Soon-ish';
  miles(i);
@@ -260,7 +260,7 @@ function view(i,end){
 }
 function play(i){const id=++trip,ms=geo.length>6?700:1600;playing=true;leg=i;view(i,false);
  const step=()=>{if(id!=trip)return;if(i>=geo.length-1){playing=false;view(i,true);return}
-  $('pinu').setAttribute('href','#run');$('place').textContent=i?'Somewhere in the sky':'Over the Pacific Ocean';$('mt').textContent=i?'And they\'re off again':'Hang on, they\'re moving!';$('mn').textContent=i?'Nobody has checked the map.':'Somebody shook the sleigh bells and eighteen eyes opened, though not all at once.';
+  $('pinu').setAttribute('href','#run');$('place').textContent=i?'Somewhere in the sky':'Over the Pacific Ocean';
   i++;go.next=()=>{if(id!=trip)return;leg=i;view(i,false);setTimeout(step,ms+500)};go(near(i),zz(i),i==1?4200:1900,i)};
  go(near(i),zz(i),700);setTimeout(step,1900)}
 // ---- honks: ten sounds made in the browser, each with its own reply
