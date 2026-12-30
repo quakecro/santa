@@ -13,16 +13,16 @@ const ff=a=>execFileSync('ffmpeg',['-v','error','-y',...a],{stdio:['ignore','inh
  const open=async()=>{const p=await b.newPage({viewport:{width:900,height:900}});p.on('pageerror',e=>{console.error('PAGE ERROR',e.message);process.exit(1)});await p.goto(url);await p.evaluate(()=>window.ready);return p};
  const p0=await open(),info=await p0.evaluate(()=>CHAPTERS.map((c,i)=>({len:length(c),cues:cues(i),last:c.scenes.at(-1).type})));
  console.log('chapters:',info.map(i=>i.len.toFixed(1)+'s').join(', ')||'none','| stage:',stage);
- if(stage=='door'&&info.at(-1)?.last!='doorstep')throw Error('stage is "door": the last chapter must end with a doorstep scene');
- if(stage!='door'&&info.some(i=>i.last=='doorstep'))throw Error('doorstep scene is only for stage "door"');
- if(sheet){const i=info.length-1,n=24;fs.rmSync(path.join(W,'s'),{recursive:true,force:true});fs.mkdirSync(path.join(W,'s'));for(let k=0;k<n;k++){await p0.evaluate(([i,t])=>draw(i,t),[i,(k+.5)/n*info[i].len]);await p0.screenshot({path:path.join(W,'s',`${String(k).padStart(2,'0')}.jpg`),type:'jpeg',quality:88})}
-  ff(['-framerate','1','-i',path.join(W,'s','%02d.jpg'),'-vf','scale=450:-1,tile=4x6','-frames:v','1',path.join(W,'sheet.jpg')]);await b.close();srv.close();return console.log('sheet: film/.work/sheet.jpg')}
+ if(stage=='door'&&!['doorstep','bye'].includes(info.at(-1)?.last))throw Error('stage is "door": the last chapter must end with a doorstep or bye scene');
+ if(stage!='door'&&info.some(i=>['doorstep','bye'].includes(i.last)))throw Error('doorstep and bye scenes are only for stage "door"');
+ if(sheet){const i=info.length-1,n=+arg('--n')||24;fs.rmSync(path.join(W,'s'),{recursive:true,force:true});fs.mkdirSync(path.join(W,'s'));for(let k=0;k<n;k++){await p0.evaluate(([i,t])=>draw(i,t),[i,(k+.5)/n*info[i].len]);await p0.screenshot({path:path.join(W,'s',`${String(k).padStart(2,'0')}.jpg`),type:'jpeg',quality:88})}
+  ff(['-framerate','1','-i',path.join(W,'s','%02d.jpg'),'-vf',`scale=450:-1,tile=4x${Math.ceil(n/4)}`,'-frames:v','1',path.join(W,'sheet.jpg')]);await b.close();srv.close();return console.log('sheet: film/.work/sheet.jpg')}
  const parts=[];
  for(let i=0;i<info.length;i++){const v=path.join(W,`c${i}.mp4`),a=path.join(W,`c${i}.wav`),frames=Math.round(info[i].len*FPS);
   const enc=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',v],{stdio:['pipe','inherit','inherit']}),done=new Promise((r,j)=>enc.on('close',c=>c?j(Error('ffmpeg '+c)):r()));
   const pages=[p0,...await Promise.all([1,2,3].map(open))];for(let f=0;f<frames;f+=4){const s=await Promise.all(pages.map(async(p,k)=>{if(f+k>=frames)return null;await p.evaluate(([i,t])=>draw(i,t),[i,(f+k)/FPS]);return p.screenshot({type:'jpeg',quality:97})}));for(const x of s)if(x&&!enc.stdin.write(x))await new Promise(r=>enc.stdin.once('drain',r))}
   enc.stdin.end();await done;await Promise.all(pages.slice(1).map(p=>p.close()));
-  execFileSync('python3',[path.join(F,'audio.py'),a,String(frames/FPS),JSON.stringify(info[i].cues),String(i+7),...(info[i].last=='doorstep'?['finale']:[])],{stdio:'inherit'});parts.push([v,a,frames/FPS]);console.log('chapter',i+1,'done')}
+  execFileSync('python3',[path.join(F,'audio.py'),a,String(frames/FPS),JSON.stringify(info[i].cues),String(i+7),...(['doorstep','bye'].includes(info[i].last)?['finale']:[])],{stdio:'inherit'});parts.push([v,a,frames/FPS]);console.log('chapter',i+1,'done')}
  await b.close();srv.close();
  // original up to the black moment + chapters + the ending that fits the stage
  const tail=stage=='door'?null:stage=='out'?TITLE:BLACK,inp=['-i',path.join(F,'base.mp4')],g=[],seg=[];let n=1;

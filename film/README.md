@@ -22,3 +22,7 @@ Reindeer: 0 Rudolph, 1 Dasher, 2 Dancer, 3 Prancer, 4 Vixen, 5 Comet, 6 Cupid, 7
 - `doorstep` the finale, only when stage is "door", always the last scene: `title`, `sub`, `peek:[left,right]`. 8 to 9 s.
 
 Landmarks are flat shapes with one darker side and no outlines, in the film's colors: #c9202f #8f1228 #c2563f #0f3d36 #1c5a4f #ffcf6b #ff9aa2 #fff5ec #3a0d17.
+
+## The second half
+
+Everything after Nashville is one chapter, one continuous story in which the gift is handed from scene to scene. Its scenes are in `acts.js`, each with its own captions, bubbles and timing: `stop`, `hush`, `coaster`, `beep`, `count`, `poster`, `stamps`, `miss`, `drop`, `hearth`, `bye` (always last). `cues:[[seconds,sound]]` in `chapters.js` sets the sounds; `hush:1.8` mutes the tune for that long. `--sheet --n 56` gives a denser contact sheet.

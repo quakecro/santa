@@ -97,9 +97,10 @@ doorstep(s,t,D){const drop=t<.9?lerp(-200,778,(t/.9)**2):778-Math.abs(sin((t-.9)
 function plan(ch){let a=0;return ch.scenes.map(s=>{const d=s.dur||3.2,r={s,a,d};a+=d;return r})}
 const length=ch=>plan(ch).reduce((n,r)=>n+r.d,0);
 function iris(r){return`<path fill-rule="evenodd" fill="#1c0510" d="M0 0H900V900H0ZM${450-r} 450a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z"/><circle cx="450" cy="450" r="${r}" fill="none" stroke="${GOLD}" stroke-width="${r>2?5:0}"/>`}
+const ENDS=['doorstep','bye'];
 function draw(ci,T){const ch=CHAPTERS[ci],L=length(ch),pl=plan(ch),r=pl.find(p=>T<p.a+p.d-1e-6)||pl.at(-1),t=T-r.a,f=scenes[r.s.type](r.s,t,r.d);
- const last=r.s.type=='doorstep';let over='';if(T<.55)over=iris(650*io(T/.55));else if(last&&L-T<.6)over=`<rect width="900" height="900" fill="#1c0510" opacity="${1-(L-T)/.6}"/>`;else if(!last&&L-T<.55)over=iris(650*io((L-T)/.55));
- document.getElementById('v').innerHTML=f.svg+`<rect width="900" height="900" fill="url(#vig)"/>`+bubble(f.bubble,t,r.d)+caption(r.s.caption,t,r.a?.15:.5,r.d+(r===pl.at(-1)?-.45:.3))+over}
+ const last=ENDS.includes(r.s.type);let over='';if(T<.55)over=iris(650*io(T/.55));else if(last&&L-T<.6)over=`<rect width="900" height="900" fill="#1c0510" opacity="${1-(L-T)/.6}"/>`;else if(!last&&L-T<.55)over=iris(650*io((L-T)/.55));
+ document.getElementById('v').innerHTML=f.svg+`<rect width="900" height="900" fill="url(#vig)"/>`+bubble(f.bubble,t,r.d)+caption(r.s.caption,t,r.a?.15:.5,r.d+(r===pl.at(-1)?-.45:.3))+(f.over||'')+over}
 // sound cues for audio.py
-const cues=ci=>{const o=[];plan(CHAPTERS[ci]).forEach(({s,a,d})=>{if(s.type=='map'||s.type=='flight'||s.flyby)o.push([a+.4,'whoosh']);if(s.type=='word')o.push([a,'hit']);if(s.bubble)o.push([a+(s.bubble.at??.8),'pop']);if(s.zzz)o.push([a+.4,'snore']);if(s.mouth=='chew')o.push([a+.3,'chew']);if(s.type=='doorstep')o.push([a+.9,'hit'],[a+1.5,'chime'],[a+2.8,'whoosh']);if(s.sfx)o.push([a+(s.sfxAt||.5),s.sfx])});return o};
+const cues=ci=>{const o=[];plan(CHAPTERS[ci]).forEach(({s,a,d})=>{if(s.type=='map'||s.type=='flight'||s.flyby)o.push([a+.4,'whoosh']);if(s.type=='word')o.push([a,'hit']);if(s.bubble)o.push([a+(s.bubble.at??.8),'pop']);if(s.zzz)o.push([a+.4,'snore']);if(s.mouth=='chew')o.push([a+.3,'chew']);if(s.type=='doorstep')o.push([a+.9,'hit'],[a+1.5,'chime'],[a+2.8,'whoosh']);if(s.cues)s.cues.forEach(([q,k])=>o.push([a+q,k]));if(s.sfx)o.push([a+(s.sfxAt||.5),s.sfx])});return o};
 window.ready=(async()=>{await Promise.all([document.fonts.load('40px Caprasimo'),document.fonts.load('700 40px Caveat')]);MAP=await(await fetch('../map.json')).json();return true})();

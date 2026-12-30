@@ -18,14 +18,15 @@ def bass(m,d=.4):
 def noise(d,lo,hi):
     b,a=butter(2,[lo/(S/2),hi/(S/2)],'band');return lfilter(b,a,rg.standard_normal(int(d*S)))
 beat=60/126;bars=int(np.ceil(dur/beat/4));prog=[[55,59,62],[52,55,59],[48,52,55],[50,54,57]];sc=[67,69,71,74,76,79,81]
-motif=[int(k)for k in rg.integers(0,5,8)]
+motifs=[[int(k)for k in rg.integers(0,5,8)]for _ in range(3)];quiet=[(a,a+float(k[5:]))for a,k in cues if k.startswith('hush:')]  # hush:seconds = bass only
 for b in range(bars):
-    c=prog[b%4] if b<bars-1 else prog[0];t0=b*4*beat
+    c=prog[b%4] if b<bars-1 else prog[0];t0=b*4*beat;motif=motifs[(0,0,1,0,2,1)[b//4%6]];sh=any(x-.6<=t0<y-.8 for x,y in quiet)
     for q in range(4):
         put(bass(c[0]-12 if q%2==0 else c[2]-12),t0+q*beat,.34)
+        if sh:continue
         if q%2:[put(pluck(n+12,.25),t0+q*beat,.13,.4)for n in c]
         for h in(0,.5):put(noise(.05,6000,12000)*np.exp(-T(.05)*70),t0+(q+h)*beat,.16 if h else .26,-.4)
-    for k in range(8):
+    for k in range(0 if sh else 8):
         if rg.random()<(.85 if k%2==0 else .5):
             n=sc[(motif[k]+(b%4)%3)%7]
             tones=[x+12 for x in c]
@@ -42,6 +43,12 @@ def fx(kind,at):
         for j in(0,1.5):t=T(.9);put(np.sign(np.sin(2*np.pi*62*t))*np.sin(np.pi*t/.9)**2*(.5+.5*np.sin(2*np.pi*24*t)),at+j,.13)
     elif kind=='chew':[put(noise(.07,900,4500)*np.exp(-T(.07)*35),at+j*.26,.45)for j in range(6)]
     elif kind=='honk':t=T(.55);f=np.array([233,294]);put(sum(np.tanh(3*np.sin(2*np.pi*q*t))for q in f)*np.minimum(1,t/.02)*np.minimum(1,(.55-t)/.06),at,.22)
+    elif kind=='beep':t=T(.28);put(np.sign(np.sin(2*np.pi*1320*t))*np.minimum(1,(.28-t)/.02),at,.16)
+    elif kind=='nope':t=T(.4);put(np.tanh(3*np.sin(2*np.pi*115*t))*np.minimum(1,(.4-t)/.04),at,.26)
+    elif kind=='tick':put(bell(88,.25),at,.2)
+    elif kind=='burp':t=T(.5);put(np.tanh(4*np.sin(2*np.pi*(88*t-28*t*t)))*(.6+.4*np.sin(2*np.pi*31*t))*np.sin(np.pi*t/.5)**.5,at,.34)
+    elif kind=='poof':put(noise(.9,120,1500)*np.exp(-T(.9)*5),at,.9)
+    elif kind=='rattle':[put(noise(.05,900,3500)*np.exp(-T(.05)*50),at+j*.09,.28)for j in range(12)]
     elif kind=='sad':[put(pluck(m,.8),at+i*.28,.4)for i,m in enumerate((74,73,72,71))]
     elif kind=='chime':[put(bell(m,2),at+i*.09,.2,i*.1-.2)for i,m in enumerate((67,71,74,79,83,86))]
 for at,k in cues:fx(k,at)
