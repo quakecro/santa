@@ -5,14 +5,14 @@
   "now": {
     "time": "2026-12-29T13:23",
     "headline": "Ho, ho, hooooo! It's here, Kira!",
-    "lead": "It took them two tries, but your presents are here, and a whole day early too. Go and check the door! All nine reindeer are hiding outside to see if you like them, and they're terrible at hiding.",
+    "lead": "Your presents made it down the chimney, a whole day early, and nobody is more surprised than the reindeer. Go and check! All nine of them are hiding outside to see if you like them, and they're terrible at hiding.",
     "crew": [
       "Says he knew the way all along.",
       "Hiding behind a bush that's too small.",
-      "Taking a bow on your front step.",
+      "Tap dancing on your roof. Sorry.",
       "Checking his antlers in your window.",
       "Offering a garden gnome a tiny sip.",
-      "Tried to hide. Went through the hedge.",
+      "Stuck in the chimney. Says he's fine.",
       "Crying happy tears into his scarf.",
       "Whispering \"surprise\" at full volume.",
       "Staring at the wrapping paper. Please hurry."
@@ -105,24 +105,13 @@
       "courier": "Transferred to the post office"
     },
     {
-      "place": "Anaheim, CA",
-      "time": "2026-12-29T12:58",
-      "title": "Nine reindeer in mail hats",
-      "note": "At 12:58 the post office officially took your gift, and Cupid hugged the man at the counter until somebody had to pull him off. Vixen talked them into lending the team nine mail hats, so now they all look very professional. Rudolph's hat is too big and slid down over his eyes. He's still in front.",
-      "courier": "Received by the local post office"
-    },
-    {
-      "place": "Kira's neighborhood",
-      "time": "2026-12-29T13:00",
-      "title": "They waited four whole seconds",
-      "note": "At one o'clock they rang your bell, and Comet can't stand still, so after four seconds he decided that was long enough and everybody ran after him. They did leave you a note. There used to be two notes, but Blitzen was carrying them.",
-      "courier": "Delivery attempted, notice left"
-    },
-    {
-      "place": "Your doorstep",
+      "place": "Your chimney",
+      "lat": 34,
+      "lon": -118,
+      "home": 1,
       "time": "2026-12-29T13:23",
-      "title": "The second try worked",
-      "note": "They came back at 1:23, and this time your gift made it, a whole day before it was supposed to. The reindeer are very proud of being early, and nobody has the heart to tell them Christmas was last Friday. Dasher rang the bell, ran away and hid behind a bush. It's a very small bush, so please act surprised.",
+      "title": "Straight down the chimney",
+      "note": "At 1:23 in the afternoon your gift went down the chimney, a whole day before it was supposed to. The reindeer are very proud of being early, and nobody has the heart to tell them Christmas was last Friday. Comet can't stop, so he went down right behind it. If you find soot on the box, that's him.",
       "courier": "Delivered"
     }
   ]
